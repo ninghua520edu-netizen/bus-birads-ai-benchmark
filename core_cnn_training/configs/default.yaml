@@ -1,0 +1,44 @@
+# Default config for BUS re-analysis on RTX 5000 Ada 16GB / 96GB RAM
+seed: 20260528
+img_size: 224
+num_workers: 4
+pin_memory: true
+
+# Paths — override with BUS_DATA_ROOT env or CLI
+data_root: null  # null → data/raw or BUS_DATA_ROOT
+
+models:
+  - resnet50
+  - efficientnet_b0
+  # - convnext_tiny  # optional; still fits 16GB at bs=16–24
+
+train:
+  epochs: 40
+  batch_size: 32          # ResNet50 / EffNet-B0 @224 on 16GB
+  batch_size_convnext: 16
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  early_stop_patience: 8
+  amp: true
+  class_weight: true      # weighted BCE for imbalance
+  input_mode: whole       # whole | gt_roi | bbox_roi | background
+  split_mode: official    # official | patient_safe_val
+  folds: [1, 2, 3, 4, 5]  # 1-indexed official folds
+  pretrained: true
+
+eval:
+  bootstrap_n: 2000
+  # Thresholds & calibration fitted on BUS-BRA OOF / validation ONLY
+  threshold_source: busbra_oof
+
+external:
+  primary: breast
+  secondary: whu
+  # External = test only; never tune on these
+
+ablation:
+  modes: [whole, gt_roi, bbox_roi, background]
+
+hardware_notes: |
+  16 GB VRAM / 96 GB RAM reference profile.
+  If OOM: lower batch_size to 16 or 8; keep img_size=224.

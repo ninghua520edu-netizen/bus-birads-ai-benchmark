@@ -1,0 +1,27 @@
+name: bus_reanalysis
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - pandas
+  - openpyxl
+  - scikit-learn
+  - scipy
+  - pillow
+  - matplotlib
+  - seaborn
+  - tqdm
+  - pyyaml
+  - pytest
+  - requests
+  - pip:
+      - torch
+      - torchvision
+      - timm
+      - opencv-python-headless
+      - albumentations
+      - einops

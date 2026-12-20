@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+*.pt
+*.pth
+*.ckpt
+reproducibility_bundle/reproduced_outputs/
+verification_and_figures/figures/
+verification_and_figures/data/v32_r_verification_receipt.json

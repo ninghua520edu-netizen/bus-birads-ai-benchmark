@@ -1,0 +1,28 @@
+# Hardware profile: NVIDIA RTX 5000 Ada Generation 16GB VRAM, 96GB RAM
+# Use with: python scripts/03_train_cls.py --config configs/default.yaml --hw configs/hw_rtx5000_ada.yaml
+#
+# Portable across Linux and Windows GPU workstations.
+
+name: rtx5000_ada_16gb
+vram_gb: 16
+ram_gb: 96
+img_size: 224
+num_workers: 4          # Windows: if DataLoader hangs, set 0
+pin_memory: true
+amp: true
+seed: 20260528
+
+batch_size:
+  resnet50: 32
+  efficientnet_b0: 32
+  convnext_tiny: 16
+  # If OOM: halve these (16 / 16 / 8)
+
+grad_accum_steps: 1
+max_epochs: 40
+lr: 1.0e-4
+weight_decay: 1.0e-4
+early_stop_patience: 8
+
+notes: |
+  Standard 16 GB VRAM training profile; adjust num_workers=0 on Windows if needed.

@@ -1,0 +1,62 @@
+{
+  "schema_version": "v3.2_busbra_oof_parameter_locks",
+  "dev_cohort": "BUS-BRA (n = 1,064 patients; 5-fold patient-disjoint OOF)",
+  "dev_prevalence": 0.32142857142857145,
+  "target_oof_specificity_from_resnet50": 0.8088642659279779,
+  "models": {
+    "resnet50_frozen": {
+      "raw_youden_threshold_prob": 0.3779297,
+      "raw_youden_threshold_logit": -0.49834490937325504,
+      "spec_matched_raw_threshold_prob": 0.3779297,
+      "platt_a": -0.5011635614278067,
+      "platt_b": 0.5260412028693309,
+      "temperature_T": 1.745175591465072,
+      "ruleout_R1_platt_thr": 0.10572362108230932
+    },
+    "effnetb0_frozen": {
+      "raw_youden_threshold_prob": 0.6438318908209455,
+      "raw_youden_threshold_logit": 0.5920348167419434,
+      "spec_matched_raw_threshold_prob": 0.3593309737038958,
+      "platt_a": -0.6054805459951904,
+      "platt_b": 0.5288241199264727,
+      "temperature_T": 1.8013798434188841,
+      "ruleout_R1_platt_thr": 0.08077079594898445
+    },
+    "usfm_lp": {
+      "raw_youden_threshold_prob": 0.27901018043846904,
+      "raw_youden_threshold_logit": -0.9493767471159149,
+      "spec_matched_raw_threshold_prob": 0.3670847780087484,
+      "platt_a": 0.03548550077299432,
+      "platt_b": 0.989206447108793,
+      "temperature_T": 1.0227120114172665,
+      "ruleout_R1_platt_thr": 0.09283230908666358
+    },
+    "usfm_lora": {
+      "raw_youden_threshold_prob": 0.1872769308537161,
+      "raw_youden_threshold_logit": -1.4678019881248474,
+      "spec_matched_raw_threshold_prob": 0.21404189447473626,
+      "platt_a": -0.17403707648871006,
+      "platt_b": 0.4798241291286098,
+      "temperature_T": 2.0305473125340283,
+      "ruleout_R1_platt_thr": 0.07320352036705315
+    },
+    "usfmae_lp": {
+      "raw_youden_threshold_prob": 0.3186551567412201,
+      "raw_youden_threshold_logit": -0.7599590510316765,
+      "spec_matched_raw_threshold_prob": 0.35856556257063077,
+      "platt_a": -0.11824509162559406,
+      "platt_b": 0.8127578966756488,
+      "temperature_T": 1.1869993732535682,
+      "ruleout_R1_platt_thr": 0.1254617664309097
+    },
+    "usfmae_lora": {
+      "raw_youden_threshold_prob": 0.3542975025024886,
+      "raw_youden_threshold_logit": -0.600201904773712,
+      "spec_matched_raw_threshold_prob": 0.4078877225039852,
+      "platt_a": -0.5472878282976645,
+      "platt_b": 0.7550649813078519,
+      "temperature_T": 1.276479451829034,
+      "ruleout_R1_platt_thr": 0.10753069399424187
+    }
+  }
+}
